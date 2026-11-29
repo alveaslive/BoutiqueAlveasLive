@@ -7,6 +7,8 @@ const CASINO_BADGES = ["c_miaouss", "c_rondoudou", "c_laggron", "c_gardevoir", "
   "c_brasegali", "c_absol", "c_noctali", "c_rayquaza", "c_machine", "c_roulette", "c_jetons", "c_des", "c_mainroyale"];
 const COLOR_FONDS = ["cf_rouge", "cf_orange", "cf_or", "cf_vert", "cf_emeraude", "cf_turquoise", "cf_ciel", "cf_bleu", "cf_nuit", "cf_violet", "cf_lavande", "cf_rose", "cf_framboise", "cf_chocolat", "cf_charbon", "cf_argent"];   // fonds de carte de couleur (payés en pièces)
 const PREMIUM_FONDS = ["pm_soleil", "pm_galaxie", "pm_aurore", "pm_holo"];   // fonds premium animés (payés en pièces)
+const NOEL_DECOS = ["n_arcko","n_poussifeu","n_gobou","n_gardevoir","n_absol","n_tenefix","n_tylton","n_skitty","n_jirachi","n_ludicolo","n_elecsprint","n_spinda","fondnoel"];   // Noël : afficher / masquer
+const ADVENT_CASES = Array.from({ length: 24 }, (_, i) => "av_" + (i + 1));   // calendrier de l'Avent : ouvrir la case N
 const VICE_BADGES = ["g_miaouss", "g_noctali", "g_dracaufeu", "g_rayquaza", "g_ectoplasma", "g_pikachu", "g_vicecity", "g_butin"];
 const HW_BADGES = ["b_pikachu", "b_evoli", "b_ecto", "b_salameche", "b_carapuce", "b_bulbi", "b_noctali", "b_miaouss", "b_goupix",
   "b_colossinge", "b_psykokwak", "b_caninos", "b_lokhlass", "b_togepi", "b_marill", "b_hoothoot", "b_germignon", "b_hericendre", "b_kaiminus", "b_scarhino", "b_teddiursa"];
@@ -39,9 +41,10 @@ export async function onRequest(context) {
     // badges gagnés au casino : affichage seulement (ils s'obtiennent avec des jetons, via /casino)
     ...CASINO_BADGES.map(b => "hwt_" + b),
     // badges de l'event Vice City (offerts aux gagnants) : affichage seulement
-    ...VICE_BADGES.map(b => "hwt_" + b)];
+    ...VICE_BADGES.map(b => "hwt_" + b),
+    ...NOEL_DECOS.map(b => "hwt_" + b), ...ADVENT_CASES];
   if (!allowed.includes(item)) return json({ ok: false, error: "Objet inconnu" }, 400);
-  if (item.startsWith("hw") || item.startsWith("cf_") || item.startsWith("pm_")) qty = 1;   // articles et réglages d'event : un seul à la fois
+  if (item.startsWith("hw") || item.startsWith("cf_") || item.startsWith("pm_") || item.startsWith("av_")) qty = 1;   // articles et réglages d'event : un seul à la fois
 
   // 3) Déposer la demande dans Firebase, sous un identifiant unique.
   const channel = env.CHANNEL || "alveaslive";
@@ -69,7 +72,7 @@ export async function onRequest(context) {
       if (data) {
         // nettoyer le résultat pour ne pas encombrer la base
         fetch(resPath, { method: "DELETE" }).catch(() => {});
-        return json({ ok: !!data.ok, message: data.message || "", coins: data.coins, candy: data.candy, decoOff: data.decoOff, hwLegend: data.hwLegend });
+        return json({ ok: !!data.ok, message: data.message || "", coins: data.coins, candy: data.candy, decoOff: data.decoOff, hwLegend: data.hwLegend, advent: data.advent });
       }
     }
   }
