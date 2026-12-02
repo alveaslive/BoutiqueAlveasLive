@@ -8,7 +8,7 @@ const CASINO_BADGES = ["c_miaouss", "c_rondoudou", "c_laggron", "c_gardevoir", "
 const COLOR_FONDS = ["cf_rouge", "cf_orange", "cf_or", "cf_vert", "cf_emeraude", "cf_turquoise", "cf_ciel", "cf_bleu", "cf_nuit", "cf_violet", "cf_lavande", "cf_rose", "cf_framboise", "cf_chocolat", "cf_charbon", "cf_argent"];   // fonds de carte de couleur (payés en pièces)
 const PREMIUM_FONDS = ["pm_soleil", "pm_galaxie", "pm_aurore", "pm_holo"];   // fonds premium animés (payés en pièces)
 const NOEL_DECOS = ["n_arcko","n_poussifeu","n_gobou","n_gardevoir","n_absol","n_tenefix","n_tylton","n_skitty","n_jirachi","n_ludicolo","n_elecsprint","n_spinda","fondnoel"];   // Noël : afficher / masquer
-const ADVENT_CASES = Array.from({ length: 24 }, (_, i) => "av_" + (i + 1));   // calendrier de l'Avent : ouvrir la case N
+const ADVENT_CASES = ["av_sync", ...Array.from({ length: 24 }, (_, i) => "av_" + (i + 1))];   // + av_sync : relire ses cases   // calendrier de l'Avent : ouvrir la case N
 const VICE_BADGES = ["g_miaouss", "g_noctali", "g_dracaufeu", "g_rayquaza", "g_ectoplasma", "g_pikachu", "g_vicecity", "g_butin"];
 const HW_BADGES = ["b_pikachu", "b_evoli", "b_ecto", "b_salameche", "b_carapuce", "b_bulbi", "b_noctali", "b_miaouss", "b_goupix",
   "b_colossinge", "b_psykokwak", "b_caninos", "b_lokhlass", "b_togepi", "b_marill", "b_hoothoot", "b_germignon", "b_hericendre", "b_kaiminus", "b_scarhino", "b_teddiursa"];
