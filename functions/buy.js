@@ -43,7 +43,7 @@ export async function onRequest(context) {
     // badges de l'event Vice City (offerts aux gagnants) : affichage seulement
     ...VICE_BADGES.map(b => "hwt_" + b),
     ...NOEL_DECOS.map(b => "hwt_" + b), ...ADVENT_CASES];
-  const badgeOrder = /^bo_[a-z0-9_.]{0,1500}$/.test(item);   // ordre des badges choisi dans le sac (bo_clé1.clé2…)
+  const badgeOrder = /^(bo|vo)_[a-z0-9_.]{0,1500}$/.test(item);   // badges choisis dans le sac : bo_ = à côté du pseudo, vo_ = ordre de la vitrine
   if (!allowed.includes(item) && !badgeOrder) return json({ ok: false, error: "Objet inconnu" }, 400);
   if (item.startsWith("hw") || item.startsWith("cf_") || item.startsWith("pm_") || item.startsWith("av_") || badgeOrder) qty = 1;   // articles et réglages d'event : un seul à la fois
 
@@ -73,7 +73,7 @@ export async function onRequest(context) {
       if (data) {
         // nettoyer le résultat pour ne pas encombrer la base
         fetch(resPath, { method: "DELETE" }).catch(() => {});
-        return json({ ok: !!data.ok, message: data.message || "", coins: data.coins, candy: data.candy, decoOff: data.decoOff, hwLegend: data.hwLegend, advent: data.advent, badgeOrder: data.badgeOrder });
+        return json({ ok: !!data.ok, message: data.message || "", coins: data.coins, candy: data.candy, decoOff: data.decoOff, hwLegend: data.hwLegend, advent: data.advent, badgeOrder: data.badgeOrder, vitOrder: data.vitOrder });
       }
     }
   }
