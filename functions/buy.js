@@ -7,6 +7,7 @@ const CASINO_BADGES = ["c_miaouss", "c_rondoudou", "c_laggron", "c_gardevoir", "
   "c_brasegali", "c_absol", "c_noctali", "c_rayquaza", "c_machine", "c_roulette", "c_jetons", "c_des", "c_mainroyale"];
 const COLOR_FONDS = ["cf_rouge", "cf_orange", "cf_or", "cf_vert", "cf_emeraude", "cf_turquoise", "cf_ciel", "cf_bleu", "cf_nuit", "cf_violet", "cf_lavande", "cf_rose", "cf_framboise", "cf_chocolat", "cf_charbon", "cf_argent"];   // fonds de carte de couleur (payés en pièces)
 const PREMIUM_FONDS = ["pm_soleil", "pm_galaxie", "pm_aurore", "pm_holo"];   // fonds premium animés (payés en pièces)
+const ELECTION_BADGES = ["b_el_morgane","b_el_gordon","b_el_alveas"];   // semaine des élections (le bot refuse après le 19/12 19 h)
 const NOEL_DECOS = ["n_arcko","n_poussifeu","n_gobou","n_gardevoir","n_absol","n_tenefix","n_tylton","n_skitty","n_jirachi","n_ludicolo","n_elecsprint","n_spinda","fondnoel"];   // Noël : afficher / masquer
 const ADVENT_CASES = ["av_sync", ...Array.from({ length: 24 }, (_, i) => "av_" + (i + 1))];   // + av_sync : relire ses cases   // calendrier de l'Avent : ouvrir la case N
 const VICE_BADGES = ["g_miaouss", "g_noctali", "g_dracaufeu", "g_rayquaza", "g_ectoplasma", "g_pikachu", "g_vicecity", "g_butin"];
@@ -42,10 +43,10 @@ export async function onRequest(context) {
     ...CASINO_BADGES.map(b => "hwt_" + b),
     // badges de l'event Vice City (offerts aux gagnants) : affichage seulement
     ...VICE_BADGES.map(b => "hwt_" + b),
-    ...NOEL_DECOS.map(b => "hwt_" + b), ...ADVENT_CASES];
+    ...NOEL_DECOS.map(b => "hwt_" + b), ...ADVENT_CASES, ...ELECTION_BADGES];
   const badgeOrder = /^(bo|vo)_[a-z0-9_.]{0,1500}$/.test(item);   // badges choisis dans le sac : bo_ = à côté du pseudo, vo_ = ordre de la vitrine
   if (!allowed.includes(item) && !badgeOrder) return json({ ok: false, error: "Objet inconnu" }, 400);
-  if (item.startsWith("hw") || item.startsWith("cf_") || item.startsWith("pm_") || item.startsWith("av_") || badgeOrder) qty = 1;   // articles et réglages d'event : un seul à la fois
+  if (item.startsWith("hw") || item.startsWith("cf_") || item.startsWith("pm_") || item.startsWith("av_") || item.startsWith("b_el_") || badgeOrder) qty = 1;   // articles et réglages d'event : un seul à la fois
 
   // 3) Déposer la demande dans Firebase, sous un identifiant unique.
   const channel = env.CHANNEL || "alveaslive";
